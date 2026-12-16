@@ -1,1 +1,76 @@
 @import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg: #f5f7fa;
+    --surface: #ffffff;
+    --text: #0a192f;
+    --accent: #8a6d1b;
+    --on-accent: #ffffff;
+    --danger: #b3261e;
+    --well: color-mix(in srgb, var(--text) 5%, var(--bg));
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0a192f;
+    --surface: #112240;
+    --text: #e6ecf5;
+    --accent: #d4af37;
+    --on-accent: #0a192f;
+    --danger: #ff8a80;
+    --well: color-mix(in srgb, black 20%, var(--bg));
+  }
+
+  /* Mixed from the colours above. Each one keeps its contrast in both themes. */
+  :root {
+    --muted: color-mix(in srgb, var(--text) 70%, var(--surface));
+    --control: color-mix(in srgb, var(--text) 60%, var(--surface));
+    --line: color-mix(in srgb, var(--text) 14%, transparent);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Tailwind's own colours are removed, so nothing outside the palette can slip in. */
+@theme {
+  --color-*: initial;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --color-well: var(--well);
+  --color-muted: var(--muted);
+  --color-control: var(--control);
+  --color-line: var(--line);
+}
+
+@utility cc-glass-panel {
+  @apply backdrop-blur-md;
+  background-color: color-mix(in srgb, var(--surface) 70%, transparent);
+}

@@ -1,3 +1,4 @@
+import { CircleAlert, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { toast, Toaster } from "sonner";
 import { COLUMN_NAMES, type Task, type TaskId } from "@/board/types";
@@ -20,7 +21,31 @@ export function SaveToasts() {
     }
   }, [failures]);
 
-  return <Toaster position="bottom-left" expand visibleToasts={4} closeButton />;
+  return (
+    <Toaster
+      position="bottom-left"
+      expand
+      visibleToasts={4}
+      closeButton
+      icons={{ error: <CircleAlert className="size-5" />, close: <X className="size-4" /> }}
+      toastOptions={{
+        unstyled: true,
+        closeButtonAriaLabel: "Close",
+        classNames: {
+          toast:
+            "flex w-[356px] items-center gap-3 rounded-xl border border-line bg-surface p-3 text-sm text-text shadow-lg",
+          icon: "text-danger",
+          content: "min-w-0 flex-1",
+          title: "line-clamp-2 font-medium",
+          description: "text-muted",
+          actionButton:
+            "h-8 shrink-0 cursor-pointer rounded-lg bg-accent px-3 font-medium text-on-accent hover:opacity-90",
+          closeButton:
+            "order-last grid size-8 shrink-0 cursor-pointer place-items-center rounded-lg text-muted hover:bg-text/5 hover:text-text",
+        },
+      }}
+    />
+  );
 }
 
 function showFailure(id: TaskId, attempted: Task): string | number {
