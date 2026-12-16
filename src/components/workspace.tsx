@@ -12,6 +12,7 @@ import { FilterBar } from "./filter-bar";
 import { NoMatches } from "./no-matches";
 import { SaveToasts } from "./save-toasts";
 import { ThemePicker } from "./theme-picker";
+import { VelocityStrip } from "./velocity-strip";
 
 export function Workspace() {
   const tasks = useBoard((state) => state.tasks);
@@ -29,6 +30,7 @@ export function Workspace() {
           <ThemePicker />
         </AppHeader>
         <FilterBar shown={shown.length} total={all.length} />
+        <VelocityStrip tasks={shown} />
         <main className={MAIN_LAYOUT}>
           {shown.length === 0 ? <NoMatches /> : <Board cards={shown} />}
         </main>

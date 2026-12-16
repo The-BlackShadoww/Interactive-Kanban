@@ -25,6 +25,9 @@ export function WorkspaceSkeleton() {
         <Placeholder className="h-9 w-61 shrink-0 rounded-full" />
         <Placeholder className="h-9 w-88 shrink-0 rounded-lg" />
       </div>
+      <div aria-hidden className="shrink-0 px-4 pb-3">
+        <Placeholder className="h-24 rounded-2xl" />
+      </div>
       <main aria-hidden className={MAIN_LAYOUT}>
         <div className={`${BOARD_LAYOUT} max-xl:overflow-x-hidden`}>
           {COLUMN_IDS.map((column) => (
