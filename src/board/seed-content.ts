@@ -119,12 +119,14 @@ export const DONE_CARDS: readonly SeedCard[] = [
   {
     kind: "ops",
     title: "Set up nightly database backups",
-    description: "Take a full backup every night, keep thirty days, and test a restore once a month.",
+    description:
+      "Take a full backup every night, keep thirty days, and test a restore once a month.",
   },
   {
     kind: "build",
     title: "Add search to the client list",
-    description: "Accounts with hundreds of clients had to scroll. Search by name, email and company.",
+    description:
+      "Accounts with hundreds of clients had to scroll. Search by name, email and company.",
   },
   {
     kind: "design",
@@ -135,7 +137,8 @@ export const DONE_CARDS: readonly SeedCard[] = [
   {
     kind: "content",
     title: "Write help articles for recurring invoices",
-    description: "Cover setting a schedule, changing the amount partway through, and stopping a series.",
+    description:
+      "Cover setting a schedule, changing the amount partway through, and stopping a series.",
   },
   {
     kind: "fix",
@@ -193,7 +196,8 @@ export const DONE_CARDS: readonly SeedCard[] = [
   {
     kind: "content",
     title: "Publish the autumn release notes",
-    description: "Summarise the quarter in plain language, with one screenshot for each big change.",
+    description:
+      "Summarise the quarter in plain language, with one screenshot for each big change.",
   },
 ];
 
@@ -356,7 +360,8 @@ export const BACKLOG_CARDS: readonly SeedCard[] = [
   {
     kind: "ops",
     title: "Rotate API keys without downtime",
-    description: "Changing a key today means a short outage. Support two active keys during the switch.",
+    description:
+      "Changing a key today means a short outage. Support two active keys during the switch.",
   },
   {
     kind: "build",
@@ -384,7 +389,8 @@ export const BACKLOG_CARDS: readonly SeedCard[] = [
   {
     kind: "design",
     title: "Colour-blind safe status badges",
-    description: "Paid and overdue look the same to some people. Add an icon and check the contrast.",
+    description:
+      "Paid and overdue look the same to some people. Add an icon and check the contrast.",
   },
   {
     kind: "build",
@@ -489,7 +495,8 @@ export const BACKLOG_CARDS: readonly SeedCard[] = [
   {
     kind: "build",
     title: "Yearly billing with two months free",
-    description: "Let customers switch from monthly to yearly and credit what they have already paid.",
+    description:
+      "Let customers switch from monthly to yearly and credit what they have already paid.",
   },
   {
     kind: "content",
@@ -505,7 +512,8 @@ export const BACKLOG_CARDS: readonly SeedCard[] = [
   {
     kind: "build",
     title: "Multi-currency invoices with a fixed rate",
-    description: "Let owners bill in the client's currency and lock the rate on the day it is sent.",
+    description:
+      "Let owners bill in the client's currency and lock the rate on the day it is sent.",
   },
   {
     kind: "ops",
@@ -552,12 +560,14 @@ export const BACKLOG_CARDS: readonly SeedCard[] = [
   {
     kind: "build",
     title: "Offline drafts in the mobile app",
-    description: "Let people write an invoice without a connection and send it when they are back online.",
+    description:
+      "Let people write an invoice without a connection and send it when they are back online.",
   },
   {
     kind: "ops",
     title: "Automate app store screenshots",
-    description: "We retake 40 screenshots by hand for each release. Generate them from the test run.",
+    description:
+      "We retake 40 screenshots by hand for each release. Generate them from the test run.",
   },
   {
     kind: "build",
@@ -615,7 +625,8 @@ export const BACKLOG_CARDS: readonly SeedCard[] = [
   {
     kind: "build",
     title: "Pause reminders for a single client",
-    description: "Some clients have agreed to pay later. Pause their reminders until a chosen date.",
+    description:
+      "Some clients have agreed to pay later. Pause their reminders until a chosen date.",
   },
   {
     kind: "content",

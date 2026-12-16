@@ -43,5 +43,8 @@ export function toggleOption<T>(options: readonly T[], selected: readonly T[], o
 
 /** Ignores case and accents, so "jose" finds "José". */
 function simplify(text: string): string {
-  return text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+  return text
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLowerCase();
 }

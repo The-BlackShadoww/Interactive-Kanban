@@ -11,7 +11,8 @@ function weeklyCounts(tasks: readonly Task[], now: number): number[] {
     const monday = addDays(startOfWeek(now), -7 * weeksAgo);
     const nextMonday = addDays(monday, 7);
     return tasks.filter(
-      ({ completedAt }) => completedAt !== null && completedAt >= monday && completedAt < nextMonday,
+      ({ completedAt }) =>
+        completedAt !== null && completedAt >= monday && completedAt < nextMonday,
     ).length;
   });
 }

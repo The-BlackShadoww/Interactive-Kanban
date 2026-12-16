@@ -13,7 +13,7 @@ const CORNER = 4;
 
 const NUMBER = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
 const DAY = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" });
-/** For the narrowest phones, where month names would run into each other. */
+/** For phones, where month names are too long in many languages. */
 const SHORT_DAY = new Intl.DateTimeFormat(undefined, { month: "numeric", day: "numeric" });
 
 /** Points finished per week. `tasks` are the ones that match the filters. */
@@ -38,7 +38,7 @@ export function VelocityStrip({ tasks }: { tasks: readonly Task[] }) {
             </svg>
             <span>
               Average <strong className="font-semibold text-text">{NUMBER.format(average)}</strong>
-              <span className="max-sm:hidden"> points</span>
+              <span className="max-sm:hidden"> {average === 1 ? "point" : "points"}</span>
             </span>
           </p>
           <p className="text-xs text-muted">over 5 finished weeks</p>
@@ -73,8 +73,8 @@ export function VelocityStrip({ tasks }: { tasks: readonly Task[] }) {
                   </>
                 ) : (
                   <>
-                    <tspan className="min-[360px]:hidden">{SHORT_DAY.format(week.start)}</tspan>
-                    <tspan className="max-[360px]:hidden">{DAY.format(week.start)}</tspan>
+                    <tspan className="sm:hidden">{SHORT_DAY.format(week.start)}</tspan>
+                    <tspan className="max-sm:hidden">{DAY.format(week.start)}</tspan>
                   </>
                 )}
               </text>
@@ -108,21 +108,9 @@ export function VelocityStrip({ tasks }: { tasks: readonly Task[] }) {
  * One sixth of the width. Its contents are placed around x = 0, which is the middle, and
  * percentages inside it refer to its own width.
  */
-function WeekShare({
-  index,
-  of,
-  children,
-}: {
-  index: number;
-  of: number;
-  children: ReactNode;
-}) {
+function WeekShare({ index, of, children }: { index: number; of: number; children: ReactNode }) {
   return (
-    <svg
-      x={`${((index + 0.5) / of) * 100}%`}
-      width={`${100 / of}%`}
-      className="overflow-visible"
-    >
+    <svg x={`${((index + 0.5) / of) * 100}%`} width={`${100 / of}%`} className="overflow-visible">
       {children}
     </svg>
   );

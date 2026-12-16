@@ -50,7 +50,9 @@ export function useDrawerKeys(
 
 function tabStopsIn(root: Element | null): HTMLElement[] {
   if (!root) return [];
-  return [...root.querySelectorAll<HTMLElement>(TAB_STOPS)].filter((stop) => stop.checkVisibility());
+  return [...root.querySelectorAll<HTMLElement>(TAB_STOPS)].filter((stop) =>
+    stop.checkVisibility(),
+  );
 }
 
 /** Moves focus back into the open drawer. Returns false when there is none. */

@@ -68,14 +68,12 @@ export function createSeedTasks(now: number): Task[] {
       assignee,
       points: deal.points(),
       subtasks,
-      activity: events.map(
-        (event, index): Activity => ({
-          id: `${id}-activity-${index + 1}`,
-          at: times[index] ?? lastEvent,
-          by: event.type === "created" ? reporter : assignee,
-          event,
-        }),
-      ),
+      activity: events.map((event, index): Activity => ({
+        id: `${id}-activity-${index + 1}`,
+        at: times[index] ?? lastEvent,
+        by: event.type === "created" ? reporter : assignee,
+        event,
+      })),
       rank: "",
     };
     return column === "done"

@@ -64,7 +64,11 @@ describe("dropping while filters hide cards", () => {
     });
     const ids = (column: "backlog" | "review") =>
       groupByColumn(Object.values(store.getState().tasks))[column].map((task) => task.id);
-    return { store, ids, shown: (...cards: string[]) => ids("backlog").filter((id) => cards.includes(id)) };
+    return {
+      store,
+      ids,
+      shown: (...cards: string[]) => ids("backlog").filter((id) => cards.includes(id)),
+    };
   }
 
   it.each([

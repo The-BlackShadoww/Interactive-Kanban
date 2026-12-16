@@ -22,7 +22,10 @@ export function describeActivity({ by, event }: Activity): { who: string; what: 
     case "created":
       return { who, what: "created this card" };
     case "moved":
-      return { who, what: `moved this from ${COLUMN_NAMES[event.from]} to ${COLUMN_NAMES[event.to]}` };
+      return {
+        who,
+        what: `moved this from ${COLUMN_NAMES[event.from]} to ${COLUMN_NAMES[event.to]}`,
+      };
     case "renamed":
       return { who, what: `renamed this from “${event.from}” to “${event.to}”` };
     case "subtask":

@@ -91,3 +91,13 @@
   @apply backdrop-blur-md;
   background-color: color-mix(in srgb, var(--surface) 70%, transparent);
 }
+
+/* Windows high contrast removes backgrounds, which would hide what is switched on. */
+@media (forced-colors: active) {
+  [aria-pressed="true"],
+  fieldset label:has(:checked) {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}

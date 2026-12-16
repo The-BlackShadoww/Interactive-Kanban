@@ -46,7 +46,10 @@ export function withMove(columns: Columns, { id, column, slot }: Move): Columns 
   const card = from && columns[from.column][from.slot];
   if (!from || !card) return columns;
 
-  const rest = { ...columns, [from.column]: columns[from.column].filter((other) => other !== card) };
+  const rest = {
+    ...columns,
+    [from.column]: columns[from.column].filter((other) => other !== card),
+  };
   return { ...rest, [column]: rest[column].toSpliced(slot, 0, card) };
 }
 

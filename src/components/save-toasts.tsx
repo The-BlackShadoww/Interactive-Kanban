@@ -30,7 +30,8 @@ export function SaveToasts() {
       visibleToasts={4}
       toastOptions={{
         unstyled: true,
-        className: "w-[356px] rounded-xl border border-line bg-surface p-3 text-sm text-text shadow-lg",
+        className:
+          "w-[356px] rounded-xl border border-line bg-surface p-3 text-sm text-text shadow-lg",
       }}
     />
   );

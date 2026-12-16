@@ -53,7 +53,9 @@ export const Column = memo(function Column({
     gap: CARD_GAP,
     overscan: 6,
   });
-  const slots = new Set(isVirtual ? virtualizer.getVirtualItems().map(({ index }) => index) : cards.keys());
+  const slots = new Set(
+    isVirtual ? virtualizer.getVirtualItems().map(({ index }) => index) : cards.keys(),
+  );
   // The card that Tab reaches has to exist even when it is scrolled out of sight.
   const tabStopSlot = cards.findIndex((card) => card.id === tabStopId);
   if (tabStopSlot !== -1) slots.add(tabStopSlot);
