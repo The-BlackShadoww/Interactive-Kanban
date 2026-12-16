@@ -37,7 +37,9 @@ export function FilterBar({ shown, total }: { shown: number; total: number }) {
         {ASSIGNEE_IDS.map((id) => (
           <ToggleButton
             key={id}
-            label={ASSIGNEES[id].name}
+            // Starts with what is visible, so that voice control finds "AO" as well.
+            label={`${ASSIGNEES[id].initials}, ${ASSIGNEES[id].name}`}
+            tooltip={ASSIGNEES[id].name}
             isOn={filters.assignee.includes(id)}
             onToggle={() =>
               void setFilters({ assignee: toggleOption(ASSIGNEE_IDS, filters.assignee, id) })
@@ -94,12 +96,14 @@ export function FilterBar({ shown, total }: { shown: number; total: number }) {
 
 function ToggleButton({
   label,
+  tooltip,
   isOn,
   onToggle,
   className,
   children,
 }: {
   label?: string;
+  tooltip?: string;
   isOn: boolean;
   onToggle: () => void;
   className: string;
@@ -109,7 +113,7 @@ function ToggleButton({
     <button
       type="button"
       aria-label={label}
-      title={label}
+      title={tooltip}
       aria-pressed={isOn}
       onClick={onToggle}
       className={`flex shrink-0 cursor-pointer items-center border border-line hover:bg-text/5 aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent ${className}`}

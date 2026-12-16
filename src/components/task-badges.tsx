@@ -16,8 +16,7 @@ export function Avatar({ assignee }: { assignee: AssigneeId }) {
       title={name}
       className="grid size-6 shrink-0 place-items-center rounded-full bg-text/10 text-[10px] font-semibold"
     >
-      <span aria-hidden>{initials}</span>
-      <span className="sr-only">{name}</span>
+      {initials}
     </span>
   );
 }

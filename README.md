@@ -11,6 +11,17 @@ npm run dev
 
 Then open http://localhost:3000.
 
+## Keyboard
+
+Tab reaches the board once. From there:
+
+| Key                   | On a card           | While a card is lifted |
+| --------------------- | ------------------- | ---------------------- |
+| Arrow keys, Home, End | Choose another card | Move the card          |
+| Enter                 | Open the card       |                        |
+| Space                 | Pick the card up    | Drop it                |
+| Esc                   |                     | Put it back            |
+
 ## Checks
 
 | Command             | What it does                                |

@@ -10,13 +10,11 @@ import {
   type DragStartEvent,
 } from "@dnd-kit/core";
 import { useState } from "react";
-import { placeOf, positionForSlot, slotAt, type Columns, type Place } from "@/board/slots";
+import { placeOf, slotAt, type Columns, type Move } from "@/board/slots";
 import type { ColumnId, TaskId } from "@/board/types";
-import { useBoard } from "@/hooks/use-board";
-
-export interface Drag extends Place {
-  id: TaskId;
-}
+import { focusCard } from "@/hooks/use-card-focus";
+import { dropCard } from "./drop-card";
+import { cardIdOf } from "./geometry";
 
 /** A small movement is still a click. On touch, a short hold tells dragging from scrolling. */
 const MOUSE = { activationConstraint: { distance: 5 } };
@@ -35,9 +33,8 @@ const NO_ANNOUNCEMENTS: DndContextProps["accessibility"] = {
 };
 
 /** Tracks the card being dragged and the slot it would land in. */
-export function useCardDrag(columns: Columns) {
-  const moveTask = useBoard((state) => state.moveTask);
-  const [drag, setDrag] = useState<Drag | null>(null);
+export function useCardDrag(columns: Columns, onStart: () => void) {
+  const [drag, setDrag] = useState<Move | null>(null);
   const [heldId, setHeldId] = useState<TaskId | null>(null);
   const sensors = useSensors(useSensor(MouseSensor, MOUSE), useSensor(TouchSensor, TOUCH));
 
@@ -45,6 +42,7 @@ export function useCardDrag(columns: Columns) {
     const id = String(active.id);
     const place = placeOf(columns, id);
     if (!place) return;
+    onStart();
     setDrag({ id, ...place });
     setHeldId(id);
   }
@@ -65,12 +63,9 @@ export function useCardDrag(columns: Columns) {
 
   function drop() {
     if (drag) {
-      const from = placeOf(columns, drag.id);
-      if (from?.column !== drag.column || from.slot !== drag.slot) {
-        const shown = columns[drag.column].filter((card) => card.id !== drag.id);
-        const ids = shown.map((card) => card.id);
-        moveTask(drag.id, drag.column, positionForSlot(ids, drag.slot));
-      }
+      dropCard(columns, drag);
+      // Pressing the mouse on a card gives it focus, which should stay with it.
+      if (cardIdOf(document.activeElement) === drag.id) focusCard(drag.id);
     }
     setDrag(null);
   }

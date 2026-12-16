@@ -15,6 +15,11 @@ export interface Place {
   slot: number;
 }
 
+/** A card that is being moved, and where it would land right now. */
+export interface Move extends Place {
+  id: TaskId;
+}
+
 export function groupByColumn(cards: readonly Task[]): Columns {
   const inOrder = [...cards].sort(byRank);
   const entries = COLUMN_IDS.map((id) => [id, inOrder.filter((card) => card.column === id)]);
@@ -27,6 +32,16 @@ export function placeOf(columns: Columns, id: TaskId): Place | null {
     if (slot !== -1) return { column, slot };
   }
   return null;
+}
+
+/** The columns as they would look if the moving card landed now. */
+export function withMove(columns: Columns, { id, column, slot }: Move): Columns {
+  const from = placeOf(columns, id);
+  const card = from && columns[from.column][from.slot];
+  if (!from || !card) return columns;
+
+  const rest = { ...columns, [from.column]: columns[from.column].filter((other) => other !== card) };
+  return { ...rest, [column]: rest[column].toSpliced(slot, 0, card) };
 }
 
 /**

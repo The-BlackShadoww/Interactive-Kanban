@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import { toast, Toaster } from "sonner";
 import { COLUMN_NAMES, type Task, type TaskId } from "@/board/types";
 import { boardStore, useBoard } from "@/hooks/use-board";
+import { focusCard } from "@/hooks/use-card-focus";
 
 /** Keeps one Retry message on screen for each card whose save failed. */
 export function SaveToasts() {
@@ -58,7 +59,14 @@ function showFailure(id: TaskId, attempted: Task): string | number {
         ? "Your change was undone."
         : `The card is back in ${COLUMN_NAMES[restored.column]}.`,
     duration: Infinity,
-    action: { label: "Retry", onClick: () => retrySave(id) },
+    action: {
+      label: "Retry",
+      onClick: () => {
+        retrySave(id);
+        // The button is about to disappear, so focus goes to the card it was about.
+        focusCard(id);
+      },
+    },
     onDismiss: () => {
       if (boardStore.getState().failures[id] === attempted) dismissFailure(id);
     },
