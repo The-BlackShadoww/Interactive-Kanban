@@ -1,13 +1,6 @@
 import { memo } from "react";
-import { PRIORITY_NAMES, type Priority, type Task } from "@/board/types";
-import { Avatar, PRIORITY_ICONS } from "../task-badges";
-
-const PRIORITY_COLORS: Record<Priority, string> = {
-  low: "text-muted",
-  medium: "text-text",
-  high: "text-accent",
-  urgent: "text-danger",
-};
+import { PRIORITY_NAMES, type Task } from "@/board/types";
+import { Avatar, PRIORITY_COLORS, PRIORITY_ICONS } from "../task-badges";
 
 /**
  * What a card looks like: on the board, under the pointer and while it flies back.

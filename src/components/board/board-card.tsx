@@ -63,7 +63,7 @@ export const BoardCard = memo(function BoardCard({
         aria-setsize={count}
         tabIndex={isTabStop ? 0 : -1}
         className={[
-          "cursor-grab touch-manipulation rounded-xl select-none [-webkit-touch-callout:none]",
+          "cursor-pointer touch-manipulation rounded-xl select-none [-webkit-touch-callout:none]",
           isLifted
             ? "shadow-xl ring-2 ring-accent outline-offset-4"
             : "shadow-xs hover:ring-1 hover:ring-control",

@@ -22,6 +22,9 @@ Tab reaches the board once. From there:
 | Space                 | Pick the card up    | Drop it                |
 | Esc                   |                     | Put it back            |
 
+In the drawer, Tab stays inside it, apart from any message that offers Retry. While the title
+is being edited, Enter saves and Esc cancels. Otherwise Esc closes the drawer.
+
 ## Checks
 
 | Command             | What it does                                |

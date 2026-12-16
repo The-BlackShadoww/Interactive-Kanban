@@ -6,6 +6,7 @@ import {
   useState,
   type FocusEvent,
   type KeyboardEvent,
+  type MouseEvent,
 } from "react";
 import { describePlace } from "@/board/describe";
 import { step, type Direction } from "@/board/navigation";
@@ -157,6 +158,12 @@ export function useCardKeys(columns: Columns) {
     }
   }
 
+  /** dnd-kit swallows the click that ends a drag, so this is always a plain click. */
+  function onClick(event: MouseEvent<HTMLElement>) {
+    const id = cardIdOf(event.target);
+    if (id && !lift) openCard(id);
+  }
+
   function onFocus(event: FocusEvent<HTMLElement>) {
     const id = cardIdOf(event.target);
     if (id) rememberCard(id);
@@ -175,7 +182,7 @@ export function useCardKeys(columns: Columns) {
     tabStopId,
     message,
     cancelLift: () => setLift(null),
-    boardProps: { onKeyDown, onFocus, onBlur },
+    boardProps: { onKeyDown, onClick, onFocus, onBlur },
   };
 }
 

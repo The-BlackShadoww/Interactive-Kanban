@@ -1,9 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
-import { describeCard, describePlace } from "./describe";
+import { describeActivity, describeCard, describePlace } from "./describe";
 import { step, type Direction } from "./navigation";
 import { createSeedTasks } from "./seed";
 import { groupByColumn, withMove } from "./slots";
 import type { Columns } from "./slots";
+import type { ActivityEvent } from "./types";
 
 const slots = { backlog: 5, "in-progress": 0, review: 2, done: 3 };
 
@@ -78,6 +79,23 @@ describe("withMove", () => {
 
   it("leaves the board alone when the card is not on it", () => {
     expect(withMove(columns, { id: "missing", column: "done", slot: 0 })).toBe(columns);
+  });
+});
+
+describe("describeActivity", () => {
+  it.each<[ActivityEvent, string]>([
+    [{ type: "created" }, "created this card"],
+    [{ type: "moved", from: "in-progress", to: "done" }, "moved this from In Progress to Done"],
+    [{ type: "renamed", from: "Old", to: "New" }, "renamed this from “Old” to “New”"],
+    [{ type: "subtask", title: "Draft", done: true }, "ticked off “Draft”"],
+    [{ type: "subtask", title: "Draft", done: false }, "reopened “Draft”"],
+  ])("puts %o into words", (event, what) => {
+    expect(describeActivity({ id: "1", at: 0, by: "you", event })).toEqual({ who: "You", what });
+  });
+
+  it("names the person for everyone else", () => {
+    const entry = { id: "1", at: 0, by: "tomas" as const, event: { type: "created" as const } };
+    expect(describeActivity(entry).who).toBe("Tomás Silva");
   });
 });
 

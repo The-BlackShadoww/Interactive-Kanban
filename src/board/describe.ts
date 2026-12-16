@@ -1,5 +1,5 @@
 import type { Columns, Place } from "./slots";
-import { ASSIGNEES, COLUMN_NAMES, PRIORITY_NAMES, type Task } from "./types";
+import { ASSIGNEES, COLUMN_NAMES, PRIORITY_NAMES, type Activity, type Task } from "./types";
 
 /** What a screen reader says for a card. The title comes first, so cards are quick to skim. */
 export function describeCard(task: Task): string {
@@ -13,6 +13,21 @@ export function describeCard(task: Task): string {
   ]
     .filter(Boolean)
     .join(", ");
+}
+
+/** One line of the timeline, such as "You moved this from Backlog to Review". */
+export function describeActivity({ by, event }: Activity): { who: string; what: string } {
+  const who = by === "you" ? "You" : ASSIGNEES[by].name;
+  switch (event.type) {
+    case "created":
+      return { who, what: "created this card" };
+    case "moved":
+      return { who, what: `moved this from ${COLUMN_NAMES[event.from]} to ${COLUMN_NAMES[event.to]}` };
+    case "renamed":
+      return { who, what: `renamed this from “${event.from}” to “${event.to}”` };
+    case "subtask":
+      return { who, what: `${event.done ? "ticked off" : "reopened"} “${event.title}”` };
+  }
 }
 
 /** For example "Review, position 2 of 9". */

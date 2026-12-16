@@ -9,6 +9,13 @@ export const PRIORITY_ICONS: Record<Priority, LucideIcon> = {
   urgent: TriangleAlert,
 };
 
+export const PRIORITY_COLORS: Record<Priority, string> = {
+  low: "text-muted",
+  medium: "text-text",
+  high: "text-accent",
+  urgent: "text-danger",
+};
+
 export function Avatar({ assignee }: { assignee: AssigneeId }) {
   const { name, initials } = ASSIGNEES[assignee];
   return (
