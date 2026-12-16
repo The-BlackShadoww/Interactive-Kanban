@@ -18,7 +18,7 @@ export function FilterBar({ shown, total }: { shown: number; total: number }) {
   return (
     <search
       aria-label="Filter cards"
-      className="flex h-13 shrink-0 items-center gap-4 overflow-x-auto px-4 text-sm"
+      className="relative flex h-13 shrink-0 items-center gap-4 overflow-x-auto px-4 text-sm [scrollbar-width:none]"
     >
       <div className="relative shrink-0">
         <Search aria-hidden className="absolute top-2.5 left-2.5 size-4 text-muted" />

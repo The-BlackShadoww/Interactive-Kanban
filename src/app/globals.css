@@ -28,6 +28,7 @@
     --muted: color-mix(in srgb, var(--text) 70%, var(--surface));
     --control: color-mix(in srgb, var(--text) 60%, var(--surface));
     --line: color-mix(in srgb, var(--text) 14%, transparent);
+    scrollbar-color: var(--control) transparent;
   }
 
   body {
@@ -80,6 +81,9 @@
   --color-control: var(--control);
   --color-line: var(--line);
 }
+
+/* Too short to show two cards under the header and filters, so the page scrolls instead. */
+@custom-variant short (@media (max-height: 559.98px));
 
 @utility cc-glass-panel {
   @apply backdrop-blur-md;
