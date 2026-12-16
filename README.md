@@ -27,10 +27,17 @@ is being edited, Enter saves and Esc cancels. Otherwise Esc closes the drawer.
 
 ## Checks
 
-| Command             | What it does                                |
-| ------------------- | ------------------------------------------- |
-| `npm run typecheck` | Checks types                                |
-| `npm run lint`      | Lints, and fails on any warning             |
-| `npm run test`      | Runs the unit tests                         |
-| `npm run check`     | Runs all three                              |
-| `npm run build`     | Builds for production (`npm start` runs it) |
+| Command              | What it does                                                      |
+| -------------------- | ----------------------------------------------------------------- |
+| `npm run typecheck`  | Checks types                                                      |
+| `npm run lint`       | Lints, and fails on any warning                                   |
+| `npm run test`       | Runs the unit tests                                               |
+| `npm run check`      | Runs the three above                                              |
+| `npm run test:e2e`   | Builds the app and tests it in a browser                          |
+| `npm run test:speed` | Measures how smoothly Backlog scrolls, in a visible Chrome window |
+| `npm run build`      | Builds for production (`npm start` runs it)                       |
+
+The browser tests need Playwright's Chromium once: `npx playwright install chromium`. The speed
+test uses the Chrome that is installed on the computer.
+
+[TESTING.md](TESTING.md) has the manual checklist, the edge cases and what is not covered.
