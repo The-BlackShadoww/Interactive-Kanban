@@ -1,0 +1,41 @@
+import { useEffect, useRef } from "react";
+import { toast, Toaster } from "sonner";
+import { COLUMN_NAMES, type Task, type TaskId } from "@/board/types";
+import { boardStore, useBoard } from "@/hooks/use-board";
+
+/** Keeps one Retry message on screen for each card whose save failed. */
+export function SaveToasts() {
+  const failures = useBoard((state) => state.failures);
+  const shown = useRef(new Map<TaskId, { attempted: Task; toastId: string | number }>());
+
+  useEffect(() => {
+    for (const [id, { attempted, toastId }] of shown.current) {
+      if (failures[id] === attempted) continue;
+      toast.dismiss(toastId);
+      shown.current.delete(id);
+    }
+    for (const [id, attempted] of Object.entries(failures)) {
+      if (shown.current.has(id)) continue;
+      shown.current.set(id, { attempted, toastId: showFailure(id, attempted) });
+    }
+  }, [failures]);
+
+  return <Toaster position="bottom-left" expand visibleToasts={4} closeButton />;
+}
+
+function showFailure(id: TaskId, attempted: Task): string | number {
+  const { tasks, retrySave, dismissFailure } = boardStore.getState();
+  const restored = tasks[id] ?? attempted;
+
+  return toast.error(`Couldn't save “${restored.title}”`, {
+    description:
+      restored.column === attempted.column
+        ? "Your change was undone."
+        : `The card is back in ${COLUMN_NAMES[restored.column]}.`,
+    duration: Infinity,
+    action: { label: "Retry", onClick: () => retrySave(id) },
+    onDismiss: () => {
+      if (boardStore.getState().failures[id] === attempted) dismissFailure(id);
+    },
+  });
+}

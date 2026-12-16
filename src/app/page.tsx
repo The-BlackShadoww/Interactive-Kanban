@@ -1,7 +1,5 @@
+import { WorkspaceLoader } from "@/components/workspace-loader";
+
 export default function Home() {
-  return (
-    <main>
-      <h1>Interactive Kanban</h1>
-    </main>
-  );
+  return <WorkspaceLoader />;
 }
