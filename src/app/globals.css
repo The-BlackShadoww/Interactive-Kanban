@@ -67,6 +67,8 @@
 /* Tailwind's own colours are removed, so nothing outside the palette can slip in. */
 @theme {
   --color-*: initial;
+  /* 124px at the normal font size. CARD_HEIGHT in slots.ts has to match. */
+  --spacing-card: 7.75rem;
 }
 
 @theme inline {

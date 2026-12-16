@@ -1,8 +1,14 @@
 import { byRank } from "./rank";
 import { COLUMN_IDS, type ColumnId, type DropPosition, type Task, type TaskId } from "./types";
 
+/** 1 at the browser's normal font size. Cards grow along with a larger one, so their text fits. */
+const TEXT_SCALE =
+  typeof document === "undefined"
+    ? 1
+    : parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
+
 /** Every card has the same height, so its place on screen follows from its number in the list. */
-export const CARD_HEIGHT = 124;
+export const CARD_HEIGHT = 124 * TEXT_SCALE;
 export const CARD_GAP = 8;
 /** From the top of one card to the top of the next. */
 export const SLOT_HEIGHT = CARD_HEIGHT + CARD_GAP;

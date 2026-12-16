@@ -21,7 +21,7 @@ export function Avatar({ assignee }: { assignee: AssigneeId }) {
   return (
     <span
       title={name}
-      className="grid size-6 shrink-0 place-items-center rounded-full bg-text/10 text-[10px] font-semibold"
+      className="grid size-6 shrink-0 place-items-center rounded-full bg-text/10 text-[0.625rem] font-semibold"
     >
       {initials}
     </span>

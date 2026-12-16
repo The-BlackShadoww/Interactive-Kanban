@@ -38,7 +38,7 @@ export function WorkspaceSkeleton() {
               </p>
               <div className={`${CARD_LIST} flex flex-col gap-2 overflow-hidden`}>
                 {Array.from({ length: 8 }, (_, card) => (
-                  <Placeholder key={card} className="h-[124px] shrink-0 rounded-xl" />
+                  <Placeholder key={card} className="h-card shrink-0 rounded-xl" />
                 ))}
               </div>
             </div>

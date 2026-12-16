@@ -14,7 +14,7 @@ export const CardFace = memo(function CardFace({ task }: { task: Task }) {
   return (
     <div
       aria-hidden
-      className="flex h-[124px] flex-col rounded-xl border border-line bg-surface p-3 text-sm"
+      className="flex h-card flex-col rounded-xl border border-line bg-surface p-3 text-sm"
     >
       <p
         className={`flex items-center gap-1 text-xs font-medium ${PRIORITY_COLORS[task.priority]}`}

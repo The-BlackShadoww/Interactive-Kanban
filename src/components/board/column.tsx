@@ -124,7 +124,7 @@ function DropSlot({ slot }: { slot: number }) {
       aria-hidden
       data-drop-slot
       style={{ transform: `translateY(${slot * SLOT_HEIGHT}px)` }}
-      className="absolute inset-x-0 top-0 h-[124px] rounded-xl border-2 border-dashed border-accent bg-accent/10"
+      className="absolute inset-x-0 top-0 h-card rounded-xl border-2 border-dashed border-accent bg-accent/10"
     />
   );
 }
