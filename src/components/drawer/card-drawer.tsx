@@ -10,6 +10,7 @@ import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { findCard } from "../board/geometry";
 import { focusSearch } from "../filter-bar";
 import { CardDetails } from "./card-details";
+import { CopyLinkButton } from "./copy-link-button";
 import { TitleEditor } from "./title-editor";
 import { useDrawerKeys } from "./use-drawer-keys";
 
@@ -87,15 +88,18 @@ function Drawer({ task, onClose }: { task: Task; onClose: () => void }) {
       >
         <div className="flex shrink-0 items-center justify-between px-5 pt-4 pb-2">
           <p className="text-sm font-medium text-muted">{task.id}</p>
-          <button
-            type="button"
-            aria-label="Close"
-            title="Close"
-            onClick={onClose}
-            className="-mr-2 grid size-9 cursor-pointer place-items-center rounded-lg text-muted hover:bg-text/5 hover:text-text"
-          >
-            <X aria-hidden className="size-5" />
-          </button>
+          <div className="flex items-center gap-1">
+            <CopyLinkButton key={task.id} />
+            <button
+              type="button"
+              aria-label="Close"
+              title="Close"
+              onClick={onClose}
+              className="-mr-2 grid size-9 cursor-pointer place-items-center rounded-lg text-muted hover:bg-text/5 hover:text-text"
+            >
+              <X aria-hidden className="size-5" />
+            </button>
+          </div>
         </div>
         {/* The space at the end lets the last lines scroll clear of a toast on phones. */}
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-1 pb-28 [scrollbar-width:thin]">

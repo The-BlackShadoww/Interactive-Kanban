@@ -150,6 +150,8 @@ described above.
 | A title is very long and has no spaces                           | It wraps                                                             | Script       | Pass   |
 | Esc is pressed three times quickly with a card open              | The card closes, and the browser stays on the page                   | Browser      | Pass   |
 | A link names a card that doesn't exist                           | The board opens, and a message says so                               | Browser      | Pass   |
+| Copy link is pressed with filters on                             | The copied link has the filters and the open card                    | Browser      | Pass   |
+| The browser refuses to copy a link                               | A message says so, and points to the address bar                     | Browser      | Pass   |
 | A link has filter values that don't exist                        | They are ignored                                                     | Unit, script | Pass   |
 | A link opens a card that its own filters hide                    | The card opens anyway                                                | Script       | Pass   |
 | The search has accents or special characters                     | "jose" finds "José", and ".\*(" is ordinary text                     | Unit         | Pass   |

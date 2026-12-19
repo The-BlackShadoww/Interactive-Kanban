@@ -25,6 +25,32 @@ test("a copied link shows the same cards and the same open card", async ({ board
   await visitor.close();
 });
 
+test("Copy link copies the filters and the open card", async ({ board, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await board.open("/?priority=high");
+  const [title] = await board.titles("Review");
+  await board.card(title!).click();
+  await expect(board.page).toHaveURL(/\?priority=high&task=KAN-\d+$/);
+
+  await board.drawer.getByRole("button", { name: "Copy link" }).click();
+  await expect(board.drawer.getByRole("status")).toHaveText("Link copied");
+  expect(await board.page.evaluate(() => navigator.clipboard.readText())).toBe(board.page.url());
+  await expect(board.drawer.getByRole("status")).toBeEmpty();
+});
+
+test("Copy link says so when the browser refuses", async ({ board }) => {
+  await board.page.addInitScript(() => {
+    navigator.clipboard.writeText = () => Promise.reject(new Error("refused"));
+  });
+  await board.open();
+  const [title] = await board.titles("Review");
+  await board.card(title!).click();
+
+  await board.drawer.getByRole("button", { name: "Copy link" }).click();
+  await expect(board.toast).toContainText("Couldn’t copy the link");
+  await expect(board.drawer.getByRole("status")).toBeEmpty();
+});
+
 test("filters are in the URL and nowhere else", async ({ board }) => {
   await board.open("/?priority=high,urgent");
   await expect(board.page.getByRole("button", { name: "High", pressed: true })).toBeVisible();

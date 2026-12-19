@@ -11,6 +11,11 @@ npm run dev
 
 Then open http://localhost:3000.
 
+## Share a view
+
+The address holds the filters and the open card. **Copy link** in an open card copies it. Moves and
+edits are not part of the link.
+
 ## Keyboard
 
 Tab reaches the board once. From there:

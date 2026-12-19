@@ -36,13 +36,13 @@ test("Enter saves a new title on the card and in its timeline", async ({ board }
 
 test("Tab stays inside the drawer", async ({ board }) => {
   await board.open("/?task=KAN-36");
-  const close = board.drawer.getByRole("button", { name: "Close" });
+  const first = board.drawer.getByRole("button", { name: "Copy link" });
   await board.press("Tab");
-  await expect(close).toBeFocused();
+  await expect(first).toBeFocused();
   await board.press("Shift+Tab");
   await expect(board.drawer.getByRole("checkbox").last()).toBeFocused();
   await board.press("Tab");
-  await expect(close).toBeFocused();
+  await expect(first).toBeFocused();
 });
 
 test("closing leaves no extra history, even when Esc is pressed repeatedly", async ({ board }) => {
