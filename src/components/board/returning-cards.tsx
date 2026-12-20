@@ -96,7 +96,7 @@ export function ReturningCards({
         animate={{ ...to, opacity: endsInView ? 1 : 0 }}
         transition={{ duration: 0.25, ease: "easeInOut" }}
         onAnimationComplete={() => onLand(task.id)}
-        className="pointer-events-none fixed top-0 left-0 z-30 rounded-xl shadow-xl"
+        className="pointer-events-none fixed top-0 left-0 z-30 rounded-lg shadow-xl"
         style={{ width }}
       >
         <CardFace task={task} />

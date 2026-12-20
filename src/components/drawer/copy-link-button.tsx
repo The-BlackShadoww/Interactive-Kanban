@@ -36,7 +36,7 @@ export function CopyLinkButton() {
       <button
         type="button"
         onClick={() => void copy()}
-        className="flex h-9 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium text-muted hover:bg-text/5 hover:text-text"
+        className="flex h-9 cursor-pointer items-center gap-1.5 rounded-md px-2.5 text-sm text-muted hover:bg-text/5 hover:text-text"
       >
         {isCopied ? (
           <Check aria-hidden className="size-4" />

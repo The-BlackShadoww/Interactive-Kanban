@@ -31,7 +31,7 @@ export function SaveToasts() {
       toastOptions={{
         unstyled: true,
         className:
-          "w-[356px] rounded-xl border border-line bg-surface p-3 text-sm text-text shadow-lg",
+          "w-[356px] rounded-lg font-sans border border-line bg-surface p-3 text-sm text-text shadow-lg",
       }}
     />
   );
@@ -66,7 +66,7 @@ function showFailure(id: TaskId, attempted: Task): string | number {
             boardStore.getState().retrySave(id);
             leaveToast(id);
           }}
-          className="h-8 shrink-0 cursor-pointer rounded-lg bg-accent px-3 font-medium text-on-accent hover:opacity-90"
+          className="h-8 shrink-0 cursor-pointer rounded-md bg-text px-3 font-medium text-bg hover:opacity-90"
         >
           Retry
         </button>
@@ -78,7 +78,7 @@ function showFailure(id: TaskId, attempted: Task): string | number {
             boardStore.getState().dismissFailure(id);
             leaveToast(id);
           }}
-          className="-ml-1 grid size-8 shrink-0 cursor-pointer place-items-center rounded-lg text-muted hover:bg-text/5 hover:text-text"
+          className="-ml-1 grid size-8 shrink-0 cursor-pointer place-items-center rounded-md text-muted hover:bg-text/5 hover:text-text"
         >
           <X aria-hidden className="size-4" />
         </button>

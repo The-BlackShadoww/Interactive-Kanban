@@ -75,7 +75,7 @@ export function Board({ cards }: { cards: readonly Task[] }) {
           {dragged && (
             <div
               data-drag-overlay
-              className="cursor-grabbing rounded-xl shadow-xl ring-2 ring-accent"
+              className="cursor-grabbing rounded-lg shadow-xl ring-2 ring-accent"
             >
               <CardFace task={dragged} />
             </div>

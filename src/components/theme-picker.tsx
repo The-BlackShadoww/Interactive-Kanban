@@ -19,7 +19,7 @@ export function ThemePicker() {
   useEffect(() => followTheme(choice), [choice]);
 
   return (
-    <fieldset className="flex rounded-lg border border-line p-0.5">
+    <fieldset className="flex rounded-md border border-line p-0.5">
       <legend className="sr-only">Theme</legend>
       {THEME_CHOICES.map((option) => {
         const { label, Icon } = OPTIONS[option];
@@ -27,7 +27,7 @@ export function ThemePicker() {
           <label
             key={option}
             title={label}
-            className="relative grid size-8 cursor-pointer place-items-center rounded-md text-muted hover:text-text has-checked:bg-text/10 has-checked:text-text has-focus-visible:outline-2 has-focus-visible:outline-accent"
+            className="relative grid size-7.5 cursor-pointer place-items-center rounded-sm text-muted hover:text-text has-checked:bg-text/8 has-checked:text-text has-focus-visible:outline-2 has-focus-visible:outline-accent"
           >
             <input
               type="radio"
@@ -38,7 +38,7 @@ export function ThemePicker() {
                 setChoice(option);
                 saveThemeChoice(option);
               }}
-              className="absolute inset-0 cursor-pointer appearance-none rounded-md outline-none"
+              className="absolute inset-0 cursor-pointer appearance-none rounded-sm outline-none"
             />
             <Icon aria-hidden className="size-4" />
             <span className="sr-only">{label}</span>

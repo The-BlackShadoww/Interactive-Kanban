@@ -8,7 +8,7 @@ export function NoMatches() {
 
   return (
     <div className="grid flex-1 place-content-center justify-items-center gap-2 p-4 text-center">
-      <SearchX aria-hidden className="size-8 text-muted" />
+      <SearchX aria-hidden className="size-6 text-muted" />
       <h2 className="font-semibold">No cards match these filters</h2>
       <p className="max-w-xs text-sm text-muted">
         Try fewer words, or choose more people or priorities.
@@ -19,7 +19,7 @@ export function NoMatches() {
           clearFilters();
           focusSearch();
         }}
-        className="mt-2 h-9 cursor-pointer rounded-lg bg-accent px-4 text-sm font-medium text-on-accent hover:opacity-90"
+        className="mt-2 h-9 cursor-pointer rounded-md bg-text px-4 text-sm font-medium text-bg hover:opacity-90"
       >
         Clear all filters
       </button>

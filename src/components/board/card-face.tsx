@@ -14,20 +14,20 @@ export const CardFace = memo(function CardFace({ task }: { task: Task }) {
   return (
     <div
       aria-hidden
-      className="flex h-card flex-col rounded-xl border border-line bg-surface p-3 text-sm"
+      className="flex h-card flex-col rounded-lg border border-line bg-surface p-3 text-sm"
     >
-      <p
-        className={`flex items-center gap-1 text-xs font-medium ${PRIORITY_COLORS[task.priority]}`}
-      >
-        <Icon aria-hidden className="size-3.5" />
-        {PRIORITY_NAMES[task.priority]}
-      </p>
-      <p className="mt-1 line-clamp-2 leading-5 font-medium">{task.title}</p>
+      <div className="flex items-center justify-between text-xs text-muted">
+        <span className={`flex items-center gap-1 ${PRIORITY_COLORS[task.priority]}`}>
+          <Icon aria-hidden className="size-3.5" />
+          {PRIORITY_NAMES[task.priority]}
+        </span>
+        <span className="tabular-nums">{task.points} pt</span>
+      </div>
+      <p className="mt-1.5 line-clamp-2 leading-5 font-medium">{task.title}</p>
       <div className="mt-auto flex items-center gap-2 text-xs text-muted">
-        <Avatar assignee={task.assignee} />
         {total > 0 && (
           <>
-            <span className="h-1 min-w-0 flex-1 overflow-hidden rounded-full bg-text/10">
+            <span className="h-1 w-16 overflow-hidden rounded-full bg-text/10">
               <span
                 className="block h-full rounded-full bg-accent"
                 style={{ width: `${(done / total) * 100}%` }}
@@ -38,8 +38,8 @@ export const CardFace = memo(function CardFace({ task }: { task: Task }) {
             </span>
           </>
         )}
-        <span className="ml-auto rounded-md bg-text/8 px-1.5 py-0.5 font-medium text-text tabular-nums">
-          {task.points} pt
+        <span className="ml-auto flex">
+          <Avatar assignee={task.assignee} />
         </span>
       </div>
     </div>

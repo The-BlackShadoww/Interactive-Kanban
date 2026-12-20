@@ -72,7 +72,7 @@ function Drawer({ task, onClose }: { task: Task; onClose: () => void }) {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="absolute inset-0 bg-bg/40"
+        className="absolute inset-0 bg-bg/60"
       />
       {/* Not aria-modal, because that would hide the toasts from screen readers as well. */}
       <motion.div
@@ -87,7 +87,7 @@ function Drawer({ task, onClose }: { task: Task; onClose: () => void }) {
         className="cc-glass-panel absolute inset-y-0 right-0 flex w-full flex-col border-line shadow-2xl outline-none sm:w-[480px] sm:border-l"
       >
         <div className="flex shrink-0 items-center justify-between px-5 pt-4 pb-2">
-          <p className="text-sm font-medium text-muted">{task.id}</p>
+          <p className="text-sm text-muted tabular-nums">{task.id}</p>
           <div className="flex items-center gap-1">
             <CopyLinkButton key={task.id} />
             <button
@@ -95,9 +95,9 @@ function Drawer({ task, onClose }: { task: Task; onClose: () => void }) {
               aria-label="Close"
               title="Close"
               onClick={onClose}
-              className="-mr-2 grid size-9 cursor-pointer place-items-center rounded-lg text-muted hover:bg-text/5 hover:text-text"
+              className="-mr-2 grid size-9 cursor-pointer place-items-center rounded-md text-muted hover:bg-text/5 hover:text-text"
             >
-              <X aria-hidden className="size-5" />
+              <X aria-hidden className="size-4" />
             </button>
           </div>
         </div>

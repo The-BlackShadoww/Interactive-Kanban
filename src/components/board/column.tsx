@@ -89,7 +89,7 @@ export const Column = memo(function Column({
     <div className={COLUMN_LAYOUT}>
       <h2 id={`${column}-heading`} className={COLUMN_HEADING}>
         {COLUMN_NAMES[column]}
-        <span className="rounded-md bg-text/8 px-1.5 py-0.5 text-xs font-medium text-muted tabular-nums">
+        <span className="font-normal text-muted tabular-nums">
           {matching === total ? total : `${matching} of ${total}`}
           <span className="sr-only"> cards</span>
         </span>
@@ -126,7 +126,7 @@ function DropSlot({ slot }: { slot: number }) {
       aria-hidden
       data-drop-slot
       style={{ transform: `translateY(${slot * SLOT_HEIGHT}px)` }}
-      className="absolute inset-x-0 top-0 h-card rounded-xl border-2 border-dashed border-accent bg-accent/10"
+      className="absolute inset-x-0 top-0 h-card rounded-lg border border-dashed border-accent bg-accent/8"
     />
   );
 }

@@ -11,8 +11,8 @@ export const PRIORITY_ICONS: Record<Priority, LucideIcon> = {
 
 export const PRIORITY_COLORS: Record<Priority, string> = {
   low: "text-muted",
-  medium: "text-text",
-  high: "text-accent",
+  medium: "text-muted",
+  high: "text-text",
   urgent: "text-danger",
 };
 
@@ -21,7 +21,7 @@ export function Avatar({ assignee }: { assignee: AssigneeId }) {
   return (
     <span
       title={name}
-      className="grid size-6 shrink-0 place-items-center rounded-full bg-text/10 text-[0.625rem] font-semibold"
+      className="grid size-6 shrink-0 place-items-center rounded-full bg-text/8 text-[0.625rem] font-medium text-text"
     >
       {initials}
     </span>

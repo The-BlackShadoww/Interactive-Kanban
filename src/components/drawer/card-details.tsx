@@ -13,7 +13,7 @@ export function CardDetails({ task }: { task: Task }) {
       <dl className="grid grid-cols-[auto_1fr] items-center gap-x-8 gap-y-3 text-sm">
         <Field name="Status">{COLUMN_NAMES[task.column]}</Field>
         <Field name="Priority">
-          {/* Only the icon has a colour, because gold text is too faint on the light glass. */}
+          {/* Only the icon has a colour, so the fields read as one plain list. */}
           <span className="flex items-center gap-1.5">
             <PriorityIcon aria-hidden className={`size-4 ${PRIORITY_COLORS[task.priority]}`} />
             {PRIORITY_NAMES[task.priority]}
@@ -58,7 +58,7 @@ function Subtasks({ task }: { task: Task }) {
         <ul className="-mx-2">
           {task.subtasks.map((subtask) => (
             <li key={subtask.id}>
-              <label className="flex cursor-pointer items-center gap-3 rounded-lg px-2 py-2 text-sm hover:bg-text/5">
+              <label className="flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 text-sm hover:bg-text/5">
                 <input
                   type="checkbox"
                   checked={subtask.done}
@@ -86,8 +86,8 @@ function Timeline({ task }: { task: Task }) {
           const { who, what } = describeActivity(entry);
           return (
             <li key={entry.id} className="group relative pb-5 pl-6 last:pb-0">
-              <span className="absolute top-1.5 left-0 size-2 rounded-full bg-accent" />
-              <span className="absolute top-4 bottom-0 left-[3.5px] w-px bg-text/20 group-last:hidden" />
+              <span className="absolute top-1.5 left-0 size-2 rounded-full bg-control" />
+              <span className="absolute top-4 bottom-0 left-[3.5px] w-px bg-line group-last:hidden" />
               <p className="wrap-anywhere">
                 <span className="font-medium">{who}</span> {what}
               </p>
@@ -106,7 +106,7 @@ function Field({ name, children }: { name: string; children: ReactNode }) {
   return (
     <>
       <dt className="text-muted">{name}</dt>
-      <dd className="font-medium">{children}</dd>
+      <dd>{children}</dd>
     </>
   );
 }
@@ -122,7 +122,7 @@ function Section({
 }) {
   return (
     <section className="mt-6 border-t border-line pt-5">
-      <h3 className="mb-2 flex items-baseline gap-2 text-sm font-semibold">
+      <h3 className="mb-2 flex items-baseline gap-2 text-sm font-medium">
         {title}
         {note && <span className="text-xs font-normal text-muted">{note}</span>}
       </h3>

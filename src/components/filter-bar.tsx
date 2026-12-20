@@ -18,7 +18,7 @@ export function FilterBar({ shown, total }: { shown: number; total: number }) {
   return (
     <search
       aria-label="Filter cards"
-      className="relative flex h-13 shrink-0 items-center gap-4 overflow-x-auto px-4 text-sm [scrollbar-width:none]"
+      className="relative flex h-15 shrink-0 items-center gap-5 overflow-x-auto px-4 text-sm [scrollbar-width:none]"
     >
       <div className="relative shrink-0">
         <Search aria-hidden className="absolute top-2.5 left-2.5 size-4 text-muted" />
@@ -29,11 +29,11 @@ export function FilterBar({ shown, total }: { shown: number; total: number }) {
           placeholder="Search cards"
           value={filters.q}
           onChange={(event) => void setFilters({ q: event.target.value })}
-          className="h-9 w-44 rounded-lg border border-control bg-surface pr-2 pl-8 placeholder:text-muted lg:w-60"
+          className="h-9 w-44 rounded-md border border-control bg-surface pr-2 pl-8 placeholder:text-muted lg:w-60"
         />
       </div>
 
-      <div role="group" aria-label="Assignee" className="flex shrink-0 gap-1.5">
+      <div role="group" aria-label="Assignee" className="flex shrink-0 gap-1">
         {ASSIGNEE_IDS.map((id) => (
           <ToggleButton
             key={id}
@@ -44,14 +44,14 @@ export function FilterBar({ shown, total }: { shown: number; total: number }) {
             onToggle={() =>
               void setFilters({ assignee: toggleOption(ASSIGNEE_IDS, filters.assignee, id) })
             }
-            className="size-9 justify-center rounded-full text-xs font-semibold"
+            className="size-9 justify-center rounded-full text-xs font-medium"
           >
             {ASSIGNEES[id].initials}
           </ToggleButton>
         ))}
       </div>
 
-      <div role="group" aria-label="Priority" className="flex shrink-0 gap-1.5">
+      <div role="group" aria-label="Priority" className="flex shrink-0 gap-1">
         {PRIORITIES.map((priority) => {
           const Icon = PRIORITY_ICONS[priority];
           return (
@@ -61,7 +61,7 @@ export function FilterBar({ shown, total }: { shown: number; total: number }) {
               onToggle={() =>
                 void setFilters({ priority: toggleOption(PRIORITIES, filters.priority, priority) })
               }
-              className="h-9 gap-1.5 rounded-lg px-3 font-medium"
+              className="h-9 gap-1.5 rounded-md px-3"
             >
               <Icon aria-hidden className="size-3.5" />
               {PRIORITY_NAMES[priority]}
@@ -83,7 +83,7 @@ export function FilterBar({ shown, total }: { shown: number; total: number }) {
               clearFilters();
               focusSearch();
             }}
-            className="flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-line px-3 font-medium hover:bg-text/5"
+            className="flex h-9 cursor-pointer items-center gap-1.5 rounded-md px-3 text-muted hover:bg-text/5 hover:text-text"
           >
             <X aria-hidden className="size-4" />
             Clear all
@@ -116,7 +116,7 @@ function ToggleButton({
       title={tooltip}
       aria-pressed={isOn}
       onClick={onToggle}
-      className={`flex shrink-0 cursor-pointer items-center border border-line hover:bg-text/5 aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent ${className}`}
+      className={`flex shrink-0 cursor-pointer items-center border border-line text-muted transition-colors hover:bg-text/5 hover:text-text aria-pressed:border-text aria-pressed:bg-text aria-pressed:text-bg ${className}`}
     >
       {children}
     </button>

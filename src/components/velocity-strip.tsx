@@ -9,7 +9,7 @@ const BASELINE = 74;
 /** The tallest bar, with room above for its number. */
 const TALLEST = 52;
 const BAR_WIDTH = 24;
-const CORNER = 4;
+const CORNER = 3;
 
 const NUMBER = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
 const DAY = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" });
@@ -61,7 +61,7 @@ export function VelocityStrip({ tasks }: { tasks: readonly Task[] }) {
               <text
                 y={BASELINE - heightOf(week.points) - 6}
                 textAnchor="middle"
-                className="fill-text stroke-bg stroke-[5] text-xs font-semibold [paint-order:stroke] [stroke-linejoin:round]"
+                className="fill-text stroke-bg stroke-[5] text-xs font-medium [paint-order:stroke] [stroke-linejoin:round]"
               >
                 {week.points}
               </text>
@@ -133,7 +133,7 @@ function Bar({ height, isCurrent }: { height: number; isCurrent: boolean }) {
         `V${BASELINE}`,
         "Z",
       ].join(" ")}
-      className={isCurrent ? "fill-accent/25 stroke-accent stroke-[1.5]" : "fill-accent"}
+      className={isCurrent ? "fill-accent/15 stroke-accent stroke-[1.5]" : "fill-accent"}
     />
   );
 }

@@ -37,7 +37,7 @@ export function TitleEditor({ task }: { task: Task }) {
     <div className="flex items-start gap-2">
       <h2
         onClick={() => setIsEditing(true)}
-        className="min-w-0 flex-1 cursor-text py-1 text-xl leading-7 font-semibold wrap-anywhere"
+        className="min-w-0 flex-1 cursor-text py-1 text-xl leading-7 font-semibold tracking-tight wrap-anywhere"
       >
         {task.title}
       </h2>
@@ -47,7 +47,7 @@ export function TitleEditor({ task }: { task: Task }) {
         aria-label="Edit title"
         title="Edit title"
         onClick={() => setIsEditing(true)}
-        className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-lg text-muted hover:bg-text/5 hover:text-text"
+        className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-md text-muted hover:bg-text/5 hover:text-text"
       >
         <Pencil aria-hidden className="size-4" />
       </button>
@@ -104,7 +104,7 @@ function TitleField({
           // Switching to another window also takes focus away, but the edit should survive that.
           if (document.hasFocus()) onLeave(draft);
         }}
-        className="block w-full resize-none rounded-lg border border-control bg-surface px-2 py-1 text-xl leading-7 font-semibold aria-invalid:border-danger"
+        className="block w-full resize-none rounded-md border border-control bg-surface px-2 py-1 text-xl leading-7 font-semibold tracking-tight aria-invalid:border-danger"
       />
       <p
         id="title-hint"

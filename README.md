@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:3000.
+Then open http://localhost:3000. The first build needs the internet, to download the Geist font.
 
 ## Share a view
 

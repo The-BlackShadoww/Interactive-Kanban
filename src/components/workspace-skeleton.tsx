@@ -14,19 +14,19 @@ export function WorkspaceSkeleton() {
   return (
     <div className={WORKSPACE_LAYOUT}>
       <AppHeader>
-        <Placeholder className="h-9 w-36 rounded-lg" />
-        <Placeholder className="h-9 w-25 rounded-lg" />
+        <Placeholder className="h-9 w-36 rounded-md" />
+        <Placeholder className="h-9 w-25 rounded-md" />
       </AppHeader>
       <p role="status" className="sr-only">
         Loading the board…
       </p>
-      <div aria-hidden className="flex h-13 shrink-0 items-center gap-4 overflow-hidden px-4">
-        <Placeholder className="h-9 w-44 shrink-0 rounded-lg lg:w-60" />
-        <Placeholder className="h-9 w-61 shrink-0 rounded-full" />
-        <Placeholder className="h-9 w-88 shrink-0 rounded-lg" />
+      <div aria-hidden className="flex h-15 shrink-0 items-center gap-5 overflow-hidden px-4">
+        <Placeholder className="h-9 w-44 shrink-0 rounded-md lg:w-60" />
+        <Placeholder className="h-9 w-59 shrink-0 rounded-full" />
+        <Placeholder className="h-9 w-88 shrink-0 rounded-md" />
       </div>
       <div aria-hidden className="shrink-0 px-4 pb-3">
-        <Placeholder className="h-24 rounded-2xl" />
+        <Placeholder className="h-24 rounded-lg" />
       </div>
       <main aria-hidden className={MAIN_LAYOUT}>
         <div className={`${BOARD_LAYOUT} max-xl:overflow-x-hidden`}>
@@ -34,11 +34,11 @@ export function WorkspaceSkeleton() {
             <div key={column} className={COLUMN_LAYOUT}>
               <p className={COLUMN_HEADING}>
                 {COLUMN_NAMES[column]}
-                <Placeholder className="h-5 w-7 rounded-md" />
+                <Placeholder className="h-4 w-5 rounded-sm" />
               </p>
               <div className={`${CARD_LIST} flex flex-col gap-2 overflow-hidden`}>
                 {Array.from({ length: 8 }, (_, card) => (
-                  <Placeholder key={card} className="h-card shrink-0 rounded-xl" />
+                  <Placeholder key={card} className="h-card shrink-0 rounded-lg" />
                 ))}
               </div>
             </div>
@@ -50,5 +50,5 @@ export function WorkspaceSkeleton() {
 }
 
 function Placeholder({ className }: { className: string }) {
-  return <span className={`block animate-pulse bg-text/8 ${className}`} />;
+  return <span className={`block animate-pulse bg-text/6 ${className}`} />;
 }

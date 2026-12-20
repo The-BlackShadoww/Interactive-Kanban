@@ -11,7 +11,7 @@ export function FailNextSaveButton() {
       type="button"
       aria-pressed={isArmed}
       onClick={toggle}
-      className="flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-lg border border-line px-3 text-sm font-medium hover:bg-text/5 aria-pressed:border-danger aria-pressed:bg-danger/12 aria-pressed:text-danger"
+      className="flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-md border border-line px-3 text-sm text-muted transition-colors hover:bg-text/5 hover:text-text aria-pressed:border-danger aria-pressed:bg-danger/8 aria-pressed:text-danger"
     >
       <CloudAlert aria-hidden className="size-4" />
       Fail next save
